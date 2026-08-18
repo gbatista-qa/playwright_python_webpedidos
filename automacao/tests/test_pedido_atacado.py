@@ -1,10 +1,10 @@
 from pytest_playwright.pytest_playwright import page
-from classes.Login import Login
-from classes.Cliente import Cliente
-from classes.TipoPedido import TipoPedido
-from classes.AcessoSite import AcessoSite
-from classes.SelecionaProdutosAtacados import SelecionarProdutosAtacado
-from classes.EscolhaEmpresa import EscolhaEmpresa
+from pages.Login import Login
+from pages.Cliente import Cliente
+from pages.TipoPedido import TipoPedido
+from pages.AcessoSite import AcessoSite
+from pages.SelecionaProdutosAtacados import SelecionarProdutosAtacado
+from pages.EscolhaEmpresa import EscolhaEmpresa
 
 def test_pedido_atacado(page):
     login = Login(page)

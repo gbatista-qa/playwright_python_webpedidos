@@ -1,13 +1,17 @@
 class ReceitaLaboratorio:
-    def __init__(self, page, solicitante, ordem_de_compra):
+    def __init__(self, page, solicitante, ordem_de_compra, contrato):
         self.page = page
         self.solicitante = solicitante
         self.ordem_de_compra = ordem_de_compra
+        self.contrato = contrato
 
 
     def digitar_pedido(self):
         self.page.get_by_role("textbox", name="Solicitante", exact=True).fill(str(self.solicitante))
         self.page.get_by_role("textbox", name="Ordem de compra", exact=True).fill(str(self.ordem_de_compra))
+        opcao = self.page.get_by_role("option", name=self.contrato)
+        if opcao.is_visible():
+            opcao.click()
         self.page.locator("#longeEsfericoOD").click()
         self.page.locator("#longeEsfericoOD").fill("1")
         self.page.locator("#longeEsfericoOD").press("Tab")
@@ -41,6 +45,7 @@ class ReceitaLaboratorio:
         self.page.locator("#alturaOE").press("Tab")
         self.page.locator("#BaseOE").press("Tab")
         self.page.locator("#descentracaoOE").press("Tab")
+        self.page.locator("#checkfavoritos").press("Tab")
         self.page.wait_for_timeout(3000)  # Espera 3 segundos
         self.page.get_by_role("option", name="Multifocal").click()
         self.page.get_by_role("combobox", name="Multifocal").press("Tab")
