@@ -19,9 +19,9 @@ def test_pedido_laboratorio_multifocal(page):
 
 
     cliente.acesso_cliente() #Acesso ao cliente
-    # escolha_empresa.escolha_Empresa()
+    escolha_empresa.escolha_Empresa()
     #
-    # tipo_pedido.selecionar_tipo("Laboratorio") #Tipo de pedido "Laboratorio"
+    tipo_pedido.selecionar_tipo("Laboratorio") #Tipo de pedido "Laboratorio"
     #
     # receita = ReceitaLaboratorio(page, "Teste Gustavo", "Teste11rgfe1", "TESTEQA") #Informar solicitante e Ordem de Compra
     # receita.digitar_pedido()
