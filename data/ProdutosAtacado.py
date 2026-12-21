@@ -1,0 +1,9 @@
+LINHA_PRODUTOS_ATACADO = "1436"
+
+PRODUTOS_ATACADO = {
+    LINHA_PRODUTOS_ATACADO: {
+        "3100D": 2,
+        "3100E": 3,
+        "2100E": 10,
+    },
+}
