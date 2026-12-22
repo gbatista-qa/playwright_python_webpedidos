@@ -171,6 +171,16 @@ Também é possível executar um teste específico:
 pytest --headed --browser=chromium tests/test_pedido_atacado.py
 ```
 
+📧 Relatório por e-mail
+
+Preencha as variáveis `SMTP_*` e `EMAIL_DESTINATARIOS` no `.env` (modelo em `.env.example`) e execute:
+
+```bash
+pytest --enviar-email
+```
+
+O resumo vai no corpo do e-mail e o relatório HTML em anexo (`reports/relatorio.html`). No Gmail, `SMTP_SENHA` deve ser uma senha de app.
+
 🔎 Debug dos testes
 
 O Playwright permite pausar a execução utilizando:
@@ -257,7 +267,7 @@ Os testes devem representar **o que está sendo validado**, enquanto as classes 
 
 Possíveis evoluções para o projeto:
 
-* [ ] Implementar geração de relatórios HTML
+* [x] Implementar geração de relatórios HTML
 * [ ] Adicionar evidências/screenshots em caso de falha
 * [ ] Implementar execução em diferentes browsers
 * [ ] Criar fixtures compartilhadas
