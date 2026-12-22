@@ -4,14 +4,14 @@ from pages.TipoPedido import TipoPedido
 from pages.AcessoSite import AcessoSite
 from pages.SelecionaProdutosAtacados import SelecionarProdutosAtacado
 from pages.EscolhaEmpresa import EscolhaEmpresa
-from data.ProdutosAtacado import PRODUTOS_ATACADO
+from data.DadosPedidos import PEDIDO_ATACADO
 
 
 def test_pedido_atacado(page):
     login = Login(page)
     acesso_site = AcessoSite(page)
-    cliente = Cliente(page, "7")  # Declarando o cliente
-    escolha_empresa = EscolhaEmpresa(page, "1")
+    cliente = Cliente(page, PEDIDO_ATACADO["cliente"])  # Declarando o cliente
+    escolha_empresa = EscolhaEmpresa(page, PEDIDO_ATACADO["empresa"])
     tipo_pedido = TipoPedido(page)
     selecionar = SelecionarProdutosAtacado(page)
 
@@ -22,10 +22,10 @@ def test_pedido_atacado(page):
     cliente.acesso_cliente()
     escolha_empresa.escolha_Empresa()
 
-    tipo_pedido.selecionar_tipo("Atacado")  # Tipo de pedido "Atacado"
+    tipo_pedido.selecionar_tipo(PEDIDO_ATACADO["tipo_pedido"])
 
     # Pesquisa cada linha de produto e informa as lentes e suas quantidades
-    for linha, lentes in PRODUTOS_ATACADO.items():
+    for linha, lentes in PEDIDO_ATACADO["produtos"].items():
         selecionar.pesquisa_produtos_atacado(linha)
         selecionar.selecionar_lentes_atacado(lentes)
 
