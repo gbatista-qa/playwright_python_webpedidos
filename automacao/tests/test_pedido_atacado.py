@@ -29,6 +29,6 @@ def test_pedido_atacado(page):
         selecionar.pesquisa_produtos_atacado(linha)
         selecionar.selecionar_lentes_atacado(lentes)
 
-    selecionar.add_carrinho()  # Adiciona produtos ao carrinho e finaliza o pedido
+    selecionar.add_carrinho(PEDIDO_ATACADO["contrato"])  # Adiciona produtos ao carrinho e finaliza o pedido
 
     page.pause()

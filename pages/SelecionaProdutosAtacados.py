@@ -1,3 +1,6 @@
+from pages.Contrato import Contrato
+
+
 class SelecionarProdutosAtacado:
     def __init__(self, page):
         self.page = page
@@ -18,7 +21,7 @@ class SelecionarProdutosAtacado:
             campo.fill(str(quantidade))
             campo.press("Tab")  # tira o foco e confirma a quantidade
 
-    def add_carrinho(self):
+    def add_carrinho(self, contrato):
         self.page.locator("div").filter(has_text=".fil0AddCarrinho {fill:var(--").click(force=True)
         self.page.locator("a.BtnAdicionarCarrinho").first.click(force=True)
         self.page.get_by_role("link", description="Adicionar ao Carrinho", exact=True).click(force=True)
@@ -27,6 +30,7 @@ class SelecionarProdutosAtacado:
         botao.click()
         self.page.get_by_role("textbox", name="Solicitante*").click()
         self.page.get_by_role("textbox", name="Solicitante*").fill("testeplaywright")
+        Contrato(self.page).selecionar_se_visivel(contrato)
         self.page.get_by_text("ENVIAR PEDIDO").click()
         self.page.get_by_role("button", name="FECHAMENTO").click()
         self.page.get_by_role("link", name="Fechar", exact=True).click()
