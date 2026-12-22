@@ -1,36 +1,34 @@
-from pytest_playwright.pytest_playwright import page
 from pages.Login import Login
 from pages.Cliente import Cliente
 from pages.TipoPedido import TipoPedido
 from pages.AcessoSite import AcessoSite
 from pages.SelecionaProdutosAtacados import SelecionarProdutosAtacado
 from pages.EscolhaEmpresa import EscolhaEmpresa
+from data.DadosPedidos import PEDIDO_ATACADO
+
 
 def test_pedido_atacado(page):
     login = Login(page)
     acesso_site = AcessoSite(page)
-    cliente = Cliente(page, "7")  # Declarando o cliente
-    escolha_empresa = EscolhaEmpresa(page, "1")
+    cliente = Cliente(page, PEDIDO_ATACADO["cliente"])  # Declarando o cliente
+    escolha_empresa = EscolhaEmpresa(page, PEDIDO_ATACADO["empresa"])
     tipo_pedido = TipoPedido(page)
     selecionar = SelecionarProdutosAtacado(page)
 
-    acesso_site.acesso_site() #Acesso ao site
+    acesso_site.acesso_site()  # Acesso ao site
 
-    login.logar_usuario() #Realizar o login
+    login.logar_usuario()  # Realizar o login
 
     cliente.acesso_cliente()
     escolha_empresa.escolha_Empresa()
 
-    tipo_pedido.selecionar_tipo("Atacado") # Tipo de pedido "Atacado"
-    selecionar.pesquisa_produtos_atacado(linha_produto="1436") #Digita a linha do produto na barra de pesquisa
+    tipo_pedido.selecionar_tipo(PEDIDO_ATACADO["tipo_pedido"])
 
-        # Informa as lentes e suas quantidade
-    selecionar.selecionar_lentes_atacado("3100D", "2")
-    selecionar.selecionar_lentes_atacado("3100E", "3")
-    selecionar.selecionar_lentes_atacado("2100E", "10")
+    # Pesquisa cada linha de produto e informa as lentes e suas quantidades
+    for linha, lentes in PEDIDO_ATACADO["produtos"].items():
+        selecionar.pesquisa_produtos_atacado(linha)
+        selecionar.selecionar_lentes_atacado(lentes)
 
-    selecionar.add_carrinho() #Adiciona produtos ao carrinho e finaliza o pedido
+    selecionar.add_carrinho()  # Adiciona produtos ao carrinho e finaliza o pedido
 
     page.pause()
-
-
