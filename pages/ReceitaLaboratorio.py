@@ -1,3 +1,6 @@
+from pages.Contrato import Contrato
+
+
 class ReceitaLaboratorio:
     def __init__(self, page, solicitante, ordem_de_compra, contrato):
         self.page = page
@@ -9,9 +12,7 @@ class ReceitaLaboratorio:
     def digitar_pedido(self):
         self.page.get_by_role("textbox", name="Solicitante", exact=True).fill(str(self.solicitante))
         self.page.get_by_role("textbox", name="Ordem de compra", exact=True).fill(str(self.ordem_de_compra))
-        opcao = self.page.get_by_role("option", name=self.contrato)
-        if opcao.is_visible():
-            opcao.click()
+        Contrato(self.page).selecionar_se_visivel(self.contrato)
         self.page.locator("#longeEsfericoOD").click()
         self.page.locator("#longeEsfericoOD").fill("1")
         self.page.locator("#longeEsfericoOD").press("Tab")

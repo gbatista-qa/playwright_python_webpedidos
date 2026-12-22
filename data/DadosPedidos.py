@@ -4,6 +4,7 @@ PEDIDO_ATACADO = {
     "cliente": "7",
     "empresa": "1",
     "tipo_pedido": "Atacado",
+    "contrato": "TESTEQA",
     "produtos": PRODUTOS_ATACADO,
 }
 
