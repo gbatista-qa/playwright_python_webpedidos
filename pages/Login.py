@@ -1,3 +1,5 @@
+import os
+
 from playwright.sync_api import TimeoutError
 class Login:
     def __init__(self, page: object) -> None:
@@ -8,10 +10,12 @@ class Login:
 
 
     def logar_usuario(self):
+        usuario = os.environ["WEBPEDIDOS_USUARIO"]
+        senha = os.environ["WEBPEDIDOS_SENHA"]
         try:
-            self.page.get_by_role("textbox", name="Informe seu login").fill("gustavo.batista")
+            self.page.get_by_role("textbox", name="Informe seu login").fill(usuario)
             self.page.get_by_role("textbox", name="Informe seu login").press("Tab")
-            self.page.get_by_role("textbox", name="Informe sua senha").fill("@cert2022G")
+            self.page.get_by_role("textbox", name="Informe sua senha").fill(senha)
             self.page.get_by_role("button", name="Entrar").click()
             self.page.get_by_role("textbox", name="Busque por Código do Cliente").wait_for(timeout=5000)
             print("Login realizado com sucesso.")
